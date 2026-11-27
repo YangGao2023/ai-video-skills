@@ -51,3 +51,6 @@ Keep one line per shot in a plain file next to the prompts: shot id, prompt file
 ## Limits
 
 Everything here comes from one team's production runs plus third-party posts. The review technique in step 11 is untested at scale: keep a small trial log (items it flagged, how many were real, what the human found that it missed) before you trust it.
+
+## When the brief is "make it like that video"
+Before anyone starts, turn "like that video" into a written checklist that can be compared item by item: who speaks and how many distinct voices there are; who appears on camera and in what framing; how mouth and voice are kept in sync; the pacing; the minimum picture quality. Things the reference does implicitly, such as the on-screen host also being the narrator, are exactly the ones that get lost if not written down.
