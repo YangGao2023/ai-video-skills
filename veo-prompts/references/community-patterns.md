@@ -1,0 +1,63 @@
+# Community patterns for Veo and Omni (read from public repositories, 2026-11-20)
+
+Labels: [stated] = the author says it without a comparison; [footage] = a published clip exists or someone ran a comparison; [inferred] = judgement; unverified = not checked. Star counts and dates were read on 2026-11-20. No repository code was run. Patterns below are summarized in our own words from the repositories listed in section 4; `smixs/visual-skills` (CC-BY-4.0, https://github.com/smixs/visual-skills) is credited for its Veo dialogue, sound and reference-image guidance. Please read the originals for exact wording.
+
+## 1. Summary
+
+- Almost no high-star repository covers Veo specifically. The highest Veo prompt collection had 119 stars and stopped updating in 2025-07; 2026 repositories mostly cover Seedance and similar models with a few Veo entries.
+- The only collection with real footage worth reading is `ai-boost/awesome-image-video-prompts` (3,508 stars at that time): each entry has a preview image, a video link and the source post's likes. Only about 16 entries are Veo and about 34 Omni; the rest are other models.
+- Not found: a Veo-specific fight-writing repository, Veo costume-drama fight prompts with footage, or a repository about removing the "AI look" for Veo.
+- Two repositories with respectable star counts had very little useful content (one has mostly tiny placeholder files; one family of short Omni prompt repositories has only four 5-second prompts). They were not used.
+
+## 2. Patterns you can use
+
+1. **Image-to-video: do not restate what the image already shows.** Write the action, camera, light change and sound. Open with `Maintain the subject from the first frame.` [stated; no footage]
+2. **Image and text that disagree make the output drift.** Let the image own appearance; the text states only state, action, and what is held. [stated; the author labels failure notes as documentation / observed / inferred]
+3. **Every prompt must be readable alone; no back references.** Do not write `the same`, `as before`, `still wet`, `continuing from`, `again`, `returns to`. Write the full current state (wet clothes, what is in the hand, injuries). [stated; observed by author]
+4. **Colour temperatures, hex codes and bracketed scene names get drawn.** Use plain words for light and colour; open with `NO TEXT IN THE IMAGE: do not render words, labels, captions, or watermarks.` For wanted text: `INTENTIONAL TEXT IN THE IMAGE: "exact words", on <surface>; no other text.` [observed by author]
+5. **Storyboard stills first, then video.** A 10-second clip with four actions = 2x2 grid; 8 s three frames; 4 s two. Stills show wrong faces, geography, positions and continuity more cheaply than re-rendering. The storyboard prompt should command "make the image now", state the number of cells and layout, and forbid a text plan, extra cells and added actions. [stated; small repo with 15 stars, no footage]
+6. **Omni can take the storyboard image as a reference:** `Show me in this story. Follow the story exactly in order starting top left. Entire story in 10 seconds. Cinematic` (Google DeepMind's Gemini Omni prompting guide as collected by the footage repository). [official example, footage exists]
+7. **First and last frame images need similar composition;** big jumps in shot size or colour make the transition unstable. Extend accumulates small errors: split into clips and use the previous last frame as the next start whenever possible; keep Extend for actions that cannot be split; do insert and delete edits before extending. [first half documented; second half author's inference]
+8. **Omni extension prompts say only what happens next:** one line of dialogue, one camera move, one music cue. [official example, footage exists]
+9. **Lean sound:** one line, one main effect, one ambient bed; state what is not heard (`Not heard: no music, no traffic, no other voices.`); concrete nouns (`roaring V8 engines, sloshing water, gravel impacts, tire chain rattles`) rather than `ambient sounds`; ambience last so it does not mix with speech. [author statements]
+10. **Put the speaker's tone before the verb** (`He says in a weary voice, "We are fine."`, `She whispers nervously, "..."`). For several speakers one line each: `Camper (cheerful): "..."`, `Bear (deadpan): "..."`, then `Audio:`. [official sample plus author]
+11. **Events as place + time + visible result,** not mood: `at 4s the second door on the left swings fully open, revealing pitch darkness`. Ask for what you want to see; prohibitions alone are often ignored. [author reports comparing about 1,100 prompts and 65 sample clips across several models; not Veo-only]
+12. **Do not overfill beats.** At most 3 to 5 beats in 10 seconds; 11 listed things yields 4 to 5; state shot counts as numbers (`8 hard-cut shots, total 20s` yields 8); for one take write `single continuous shot, no cuts`; second numbers and `no slow motion` are often ignored. [same author as 11]
+13. **Emotion as ordered beats** (freeze, eyes well up, one tear drops, faint smile). To suppress, write a specific forbidden outcome: `tears stay in her eyes and never fall, no crying, no smiling`. [same author]
+14. **Realistic live-action shots:** real lens parameters, a visible real light source, small business (swallowing, looking away, adjusting a collar), texture (skin, worn cloth, dust, sweat), camera moves only a real rig can make (dolly, handheld, steadicam, crane; impossible moves push toward CGI), background people pushed to blur, distance or silhouette. Skin: `fine skin texture, natural pores, no retouching`. Motion: `24fps motion with natural motion blur`. [stated; no comparison]
+15. **Livestream, selfie, vlog feel:** `The camera performs a gentle handheld micro-sway to match the high-energy, real-time feel`; sound `soft room ambience, quiet keyboard clicks, a faint microphone hum`. [footage exists in the collection described in section 3]
+16. **Footstep weight:** use contact verbs: `His boots firmly contact the rain-slicked asphalt with clear weight and friction`. [stated, unverified]
+17. **Vertical natively:** cropping horizontal footage cramps the frame; only 16:9 and 9:16 are native; keep action in the central strip. Vertical talking-head example: `smartphone vertical video aesthetic, 720x1280 aspect ratio`, `Static medium close-up shot, chest-up framing, vertical 9:16, centered on the speaker`. [first part documented; examples stated, no footage]
+18. **One-take chases and chain reactions:** write as one causal chain with the camera following, and write the ban on cuts: `Never reset, jump, teleport, change scene, cut, hide cuts, montage, or transition. Camera accelerates with the skateboard, leans with turns, dips during dodges.` For one character add `no duplicate child, no extra hands, no extra limbs`. [stated; a 15-second miniature chase prompt for image-to-video with two identity references; not a fight]
+19. **Locking characters, places and objects:** give each its own fixed name (such as `@Kwame`, `@SidewalkCafe`); composite reference boards must be made from approved images, not recreated from text; Veo has 3 reference slots, so the lead gets one and supporting characters share one board; write a fixed layout paragraph for each location (which wall has the door, where the table is, how many columns) and copy it into every prompt that uses it; cluttered reference backgrounds drag the background in, so use plain backgrounds. [documented / observed by author]
+20. **JSON prompts:** put characters, props and constant light in a `continuity` block, mood words in `global_style`, split `scenes` by time, to stop mood words bleeding into object colour. Another style lists top priorities separately: `lip_sync_priority`, `animation_priority` (hands must not deform), `focus_priority` (eyes always sharp) and an `avoid` list. [stated; **no comparison showing JSON beats prose**; Google does not push a fixed template. Use prose for simple clips.]
+21. **Prompt density:** write only what is needed first (shot size, subject, main action, one emotion word), look at the result, then add light, camera, one layer of sound, and at most one or two texture details; remove ingredients the model keeps ignoring. Too sparse: results vary a lot; too dense: parts ignored, stiff motion, opposite elements (day and night together). [stated; no comparison]
+22. **Minimal anchor wording for Omni:** replace long descriptions with a cultural, period or scientific anchor (`Astronaut's POV on Mars`) and spend the saved length on quality; to change one thing: `change the X to Y` plus `Keep everything else the same.` [official post, relayed second hand, original not opened]
+
+## 3. Example prompts (not reproduced)
+
+The footage collection `ai-boost/awesome-image-video-prompts` (https://github.com/ai-boost/awesome-image-video-prompts, GPL-3.0) lists full prompts with preview clips and source posts, including Veo 3.1 image-to-video "livestream feel", a camera that follows a ball in flight, a first-and-last-frame time-lapse, and Omni whip pans. This skill does not copy them because the collection is GPL-3.0 and this package is MIT; read them at the original repository. The takeaways: the camera following the subject is its own paragraph with the subject kept sharp while the background streaks; for first-and-last-frame work, build the last frame with an image model and keep the prompt to one sentence; hands, eye focus and lip sync can be listed as separate priority items (no proof this beats plain prose).
+
+## 4. Repositories read (names and what they teach)
+
+| Repository | Stars | Last update | Core content | Footage? | Assessment |
+|---|---:|---|---|---|---|
+| ai-boost/awesome-image-video-prompts | 3,508 | 2026-11-17 | Each entry: preview image, video link, original prompt, source post and likes; 18 category pages | Yes | Most credible; GPL-3.0 (text not copied here); not Veo-focused; no Veo fight prompts |
+| smixs/visual-skills (`video/references/veo.md`) | 718 | 2026-11-06 | Veo dialogue grammar, three SFX styles, JSON, image-to-video, reference ingredients, failures and fixes | No | The clearest Veo page; CC-BY-4.0 (credited above); no comparisons |
+| cclank/lanshu-awesome-ai-video-kit | 464 | 2026-10-07 | 31 Veo prompts and 21 methodology pages with source grading | No (a couple of demo links not opened) | Sources are graded, but it states "Veo 3.1 up to 60 seconds", which conflicts with the Flow help page (4 / 6 / 8 s) and the API; verify before relying |
+| Rylaispirit/cinematic-video-prompt-skill | 199 | 2026-09-27 | Shot, light and composition vocabulary plus a section on failures seen in footage | Claims 65 sample clips (not in the repo) | Section 8 is worth reading; mixed models |
+| agbelemi/google-flow-scripting-skill | 15 | 2026-07-29 | Multi-shot Flow, Veo and Omni projects: reference planning, storyboard stills first, continuity audit (8 checks), failure table marked observed / documented / inferred | No | Few stars but the most Flow-specific and honest |
+| jax-explorer/awesome-veo3-videos | 119 | 2025-07-04 | Early Veo 3 cases with source posts, prompts and videos | Yes | Too old; short prompts; inspiration only |
+| liu-kaining/Awesome-Veo3-Prompts | 78 | 2025-08-08 | 31 JSON prompts (some bilingual) | No | Prompt pile; brand prompts dominate |
+| veo3-prompter (archived copy in a skill registry) | unknown | archive 2026-10-08 | Five-element formula, prompt density levels, time codes, API parameters (`negativePrompt`, `seed`, `referenceImages`) | No | Density section useful; rest matches official |
+| y6j9c5yqw9y6/omni-flash-prompts-ja (and a dozen language clones) | 54 | 2026-10-17 | Four 5-second prompts plus three rules | Four 5-second demos | Very little content; not used |
+| geekjourneyx/awesome-ai-video-prompts | 92 | 2026-01-04 | Complete table of contents but files of about 100 bytes | No | Very little content; not used |
+| Anil-matcha/Open-AI-UGC | 443 | 2026-10-01 | A tool for 9:16 UGC ads supporting several models | A demo mp4 | A tool, not a writing guide |
+| ishandutta2007/veo_prompts | 26 | 2026-09-06 | About 20 short prompt files | No | Not read in detail |
+
+Only scanned (metadata only): ffroliva/gflow-cli, useapi/google-flow-api, SankaiAI/TwitCanva, 0xsline/StoryGen-Atelier, GoogleCloudPlatform/genmedia-creative-studio.
+
+## 5. Not verified
+
+- Whether the minimal-anchor wording helps realism for Omni; whether JSON is more stable than prose; claims about 120 ms lip sync and footstep weight from a vendor blog.
+- A GitHub search rate limit interrupted the search once, so some search variants were not run.
