@@ -2,13 +2,14 @@
 
 # AI Video Skills
 
-Twenty-five plain-text skills for **any AI agent that can use your computer** — Claude Code, Codex, Antigravity, Doubao Desktop (Work Mode), and similar agents — covering the whole workflow of making a video with AI: breaking down viral hits into your own skills, writing and reviewing scripts, tech explainers, storyboarding, acting, post-production, covers, publishing, and review. Everything is readable text, with zero hidden scripts and nothing sent anywhere. A video series walks through these skills and shows how combining them lets an AI produce an entire video without manual coding or manual editing.
+Twenty-six plain-text skills for **any AI agent that can use your computer** — Claude Code, Codex, Antigravity, Doubao Desktop (Work Mode), and similar agents — covering the whole workflow of making a video with AI: breaking down viral hits into your own skills, writing and reviewing scripts, multi-AI arena shows, tech explainers, storyboarding, acting, post-production, covers, publishing, and review. Everything is readable text, with zero hidden scripts and nothing sent anywhere. A video series walks through these skills and shows how combining them lets an AI produce an entire video without manual coding or manual editing.
 
 ## Skills, in workflow order
 
 | Stage | Skill | What it does |
 |---|---|---|
 | 0. Plan the production | [ai-drama-production](ai-drama-production/) | Map of a whole AI-generated drama or short film pipeline, from script to release: step order, gates before spending money, a shot ledger, and a blind-audience review of the finished cut. |
+| 0. Plan the production | [ai-battle-royale](ai-battle-royale/) | Turn real multi-AI game logs (bluffing, survival, auctions, diplomacy) into gripping animated episodes: 45% live tactical board + 3D prop cards, 45% character acting, 10% host commentary, 4-beat elimination breakdowns, pre-review checks, and 4-role blind review. |
 | 0. Plan the production | [faceless-tech-explainer](faceless-tech-explainer/) | Beginner-friendly 2-5 minute tech tutorials, AI demos, and product videos: zero-jargon scripting, real playing video inside cards, 3x UI zoom + cursor + highlight walkthroughs, lively presenter side pop-ups, 4-8s pacing, and a starter HTML stage blueprint. |
 | 1. Write the script | [script-writing](script-writing/) | A method for writing serialized series, short dramas and AI-generated films: series bible plus cross-episode ledger, per-episode scripts, spoken-language dialogue, pacing for roughly 8-minute episodes, and a pre-writing and post-writing self-check list. |
 | 2. Review the script | [script-blind-review](script-blind-review/) | A layered manual review process for serialized scripts, short dramas, AI films or novels: blind readers, expert roles, a fresh re-read, and a sign-off that any later edit invalidates. |
