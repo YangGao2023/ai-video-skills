@@ -2,7 +2,7 @@
 
 # AI 做视频技能包
 
-二十五个纯文字技能,给 Claude Code 和 Codex 用,覆盖用 AI 做视频的完整流程:写剧本和审剧本、分镜和视频模型提示词、表演和后期、标题和封面、发布到多个平台、发完复盘,以及拆别人的爆款。它们是 Agent Skills 格式:每个文件夹里有一份带名字和描述的 `SKILL.md`,任务匹配时由你的 AI 自动读取。全部是能直接阅读的文字,没有要运行的脚本,也不会往外发任何数据。我们会配一个视频系列,每期讲一个技能。
+二十五个纯文字免费技能，给**任何能操作电脑的 AI 智能体**用——不管是**豆包电脑版（办公任务 / 本地电脑）**，还是 **Claude Code、Codex、Antigravity**，全部通用。覆盖用 AI 做视频的完整流程：先用爆款拆解技能偷师长出你自己的新技能，再搭配科技讲解、剧本、分镜、表演、后期、封面、发布与复盘技能组合使用，让 AI 全自动完成整条视频。全部是人眼可读的纯文字，没有隐藏脚本，不往外发数据。
 
 注意:`SKILL.md` 本身是英文,方便 AI 读取;每个技能文件夹另有中文简介。
 
@@ -11,7 +11,7 @@
 | 阶段 | 技能 | 作用 |
 |---|---|---|
 | 0. 规划整条制作 | [ai-drama-production](ai-drama-production/) | AI 剧集或短片从剧本到发布的整条流水线:步骤先后、花钱前的关卡、逐镜台账,以及成片的盲审。 |
-| 0. 规划整条制作 | [faceless-tech-explainer](faceless-tech-explainer/) | 2 到 5 分钟无真人出镜的科技教程、工具实测和产品片的做法:选题、用真实素材和真录屏代替生成界面、锁定视觉风格、节奏、配音与字幕。 |
+| 0. 规划整条制作 | [faceless-tech-explainer](faceless-tech-explainer/) | 小白一听就懂的 2–5 分钟科技讲解与 AI 演示片：零技术黑话、卡片全放会播真视频、按钮 3 倍放大加巨型鼠标与荧光黄划重点、活泼人物侧边弹卡、4–8 秒高频切镜，附现成舞台骨架模板。 |
 | 1. 写剧本 | [script-writing](script-writing/) | 连续剧、短剧、AI 电影的剧本方法:总纲加跨集账本、分集剧本、口语对白、约 8 分钟一集的节奏,以及写前写后自检清单。 |
 | 2. 盲审剧本 | [script-blind-review](script-blind-review/) | 分层人工审稿流程:盲读者、专业角色、全新重读,以及任何改动都会作废的签封。 |
 | 3. 分镜和视频提示词 | [shot-prompts](shot-prompts/) | 把一场戏拆成镜头,并为参考图驱动的 AI 视频模型写提示词:先给赌注的结构、分段模板、机位与参考图用法。 |
@@ -33,20 +33,31 @@
 | 8. 发完复盘 | [video-performance-review](video-performance-review/) | 发布后复盘:各数在哪读、买来的和自己涨的怎么分、按什么顺序看数、评论怎么归类、怎么写可验证的假设。 |
 | 8. 发完复盘 | [comment-demand-mining](comment-demand-mining/) | 把评论变成需求信号:分类记账、各平台自带的评论工具、平台对回评论怎么说,以及验证有人真肯付钱的梯子。 |
 | 8. 发完复盘 | [audience-fit-and-paid-promotion](audience-fit-and-paid-promotion/) | 判断视频引来的人对不对、付费推广之前先看什么:每条记 6 个数、选题从哪来、买来的播放换不来什么、验证办法。 |
-| 9. 拆别人的爆款 | [distill-video](distill-video/) | 把别人的视频拆成可复现的做法:先拆时机和结构,再拆配色、字体、字幕、特效、转场、节奏和声音,并找现成的开源实现。 |
+| 9. 拆别人的爆款 | [distill-video](distill-video/) | 把任何爆款视频拆成可复用配方并沉淀成你自己的 AI 技能：自动帮小白检查并补装缺失工具，拆开头节奏、画面与声音，最后直接长成你能组合使用的新技能。 |
 | 9. 拆别人的爆款 | [watch-video](watch-video/) | 不开播放器理解一段视频:先字幕,再按时长抽帧加本地转写,必要时才云端兜底,输出形状固定。 |
 
 技能之间交接时会按名字互相提到(例如 `video-packaging` 会指向 `cover-specs`),所以建议全部装上。
 
-## 安装
+## 不会操作？10 秒让你的 AI 自动全装好（零基础推荐）
 
-Claude Code:
+你完全**不用懂 GitHub、不用自己点下载、也不用敲一行代码**。打开你电脑上的任意 AI 智能体（**豆包电脑版「办公任务 + 本地电脑」**、**Claude Code**、**Codex** 或 **Antigravity**），直接复制发给它：
 
-```
+> `帮我把 https://github.com/YangGao2023/ai-video-skills 里的技能全部下载并装进你正在用的技能目录（比如 ~/.claude/skills、~/.codex/skills、~/.gemini/config/skills，如果是豆包电脑版就帮我准备好导入），装完告诉我。`
+
+建议从第 1 期主推的 `distill-video` 开始：把你喜欢的爆款拆成自己的技能，再和这套里的其他技能组合起来，就能慢慢攒出一整套属于你自己的全自动做片技能。
+
+<details>
+<summary>方式二：手动安装（给熟悉命令行的开发者）</summary>
+
+Claude Code：
+```bash
+git clone https://github.com/YangGao2023/ai-video-skills
 for d in ai-video-skills/*/; do [ -f "$d/SKILL.md" ] && cp -r "$d" ~/.claude/skills/; done
 ```
 
-Codex:同样的命令,目的地换成 `~/.codex/skills/`。Windows 上把每个技能文件夹复制到用户目录下的 `.claude\skills` 或 `.codex\skills`。装完重开会话,然后用平常的话提需求,例如「帮我拆一下这条视频」「复盘我最近三条视频」。
+Codex：目的地换成 `~/.codex/skills/`。Windows 把每个技能文件夹复制到用户目录下的 `.claude\skills` 或 `.codex\skills`，新开对话即可。豆包电脑版也可在「技能 → 我的技能 → 上传技能」导入。
+
+</details>
 
 ## 使用须知
 

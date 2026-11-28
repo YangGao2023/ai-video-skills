@@ -2,14 +2,14 @@
 
 # AI Video Skills
 
-Twenty-five plain-text skills for Claude Code and Codex that cover the whole workflow of making a video with AI: writing and reviewing the script, storyboarding and prompting video models, performance and post-production, titles and covers, publishing to several platforms, reviewing results, and studying other people's hits. They are written as Agent Skills: each folder holds a `SKILL.md` with a name and description that your agent loads when the task matches. Everything is readable text. There are no scripts to execute, and nothing sends data anywhere. A video series will walk through one skill per episode.
+Twenty-five plain-text skills for **any AI agent that can use your computer** — Claude Code, Codex, Antigravity, Doubao Desktop (Work Mode), and similar agents — covering the whole workflow of making a video with AI: breaking down viral hits into your own skills, writing and reviewing scripts, tech explainers, storyboarding, acting, post-production, covers, publishing, and review. Everything is readable text, with zero hidden scripts and nothing sent anywhere. A video series walks through these skills and shows how combining them lets an AI produce an entire video without manual coding or manual editing.
 
 ## Skills, in workflow order
 
 | Stage | Skill | What it does |
 |---|---|---|
 | 0. Plan the production | [ai-drama-production](ai-drama-production/) | Map of a whole AI-generated drama or short film pipeline, from script to release: step order, gates before spending money, a shot ledger, and a blind-audience review of the finished cut. |
-| 0. Plan the production | [faceless-tech-explainer](faceless-tech-explainer/) | Production method for faceless 2-5 minute tech tutorials, tool tests and product films: topic choice, real footage and screen recordings instead of generated UI, a locked visual style, pacing, voice and subtitles. |
+| 0. Plan the production | [faceless-tech-explainer](faceless-tech-explainer/) | Beginner-friendly 2-5 minute tech tutorials, AI demos, and product videos: zero-jargon scripting, real playing video inside cards, 3x UI zoom + cursor + highlight walkthroughs, lively presenter side pop-ups, 4-8s pacing, and a starter HTML stage blueprint. |
 | 1. Write the script | [script-writing](script-writing/) | A method for writing serialized series, short dramas and AI-generated films: series bible plus cross-episode ledger, per-episode scripts, spoken-language dialogue, pacing for roughly 8-minute episodes, and a pre-writing and post-writing self-check list. |
 | 2. Review the script | [script-blind-review](script-blind-review/) | A layered manual review process for serialized scripts, short dramas, AI films or novels: blind readers, expert roles, a fresh re-read, and a sign-off that any later edit invalidates. |
 | 3. Storyboard and video prompts | [shot-prompts](shot-prompts/) | Storyboard a scene into shots and write the text prompt for an AI video model (reference-image driven models such as Seedance-class tools). |
@@ -31,20 +31,31 @@ Twenty-five plain-text skills for Claude Code and Codex that cover the whole wor
 | 8. Review after publishing | [video-performance-review](video-performance-review/) | Use after publishing short or long videos to review them: where to read each metric on YouTube and Douyin dashboards, how to separate paid views from organic ones, the order to read metrics in, how to triage comments, and how to write a testable hypothesis for the next video. |
 | 8. Review after publishing | [comment-demand-mining](comment-demand-mining/) | Turn comments into a demand signal: a classification and ledger, each platform's comment tools, what platforms say about replying, and a ladder for checking that people would pay. |
 | 8. Review after publishing | [audience-fit-and-paid-promotion](audience-fit-and-paid-promotion/) | Tell whether a video reaches the right people and what to check before paying for promotion: six numbers per video, where topics come from, what paid views do not buy, a test protocol. |
-| 9. Study other people's hits | [distill-video](distill-video/) | Break down someone else's video into a reproducible recipe. |
+| 9. Study other people's hits | [distill-video](distill-video/) | Break down any viral video into a reproducible recipe and turn what you learn into your own reusable skill (with beginner-proof tool auto-check). |
 | 9. Study other people's hits | [watch-video](watch-video/) | Understand the content of a video (local file or URL) without watching it in a player. |
 
 Skills mention each other by name where they hand off (for example `video-packaging` points to `cover-specs`), so installing all of them is the simplest choice.
 
-## Install
+## Install in 10 seconds (no GitHub skills needed)
+
+You do **not** need to know Git or command lines. Open any AI agent you already use (Claude Code, Codex, Antigravity, Doubao Desktop Work Mode, etc.) and send this sentence:
+
+> `Please download https://github.com/YangGao2023/ai-video-skills and install each skill folder into your active skills directory (such as ~/.claude/skills, ~/.codex/skills, or ~/.gemini/config/skills), then tell me when you are ready.`
+
+Start with `distill-video` to break down a hit video you like into your own style skill, then combine it with the rest of this set to build your own end-to-end AI video workflow.
+
+<details>
+<summary>Option 2: Manual install (for developers)</summary>
 
 Claude Code:
-
-```
+```bash
+git clone https://github.com/YangGao2023/ai-video-skills
 for d in ai-video-skills/*/; do [ -f "$d/SKILL.md" ] && cp -r "$d" ~/.claude/skills/; done
 ```
 
-Codex: the same command with `~/.codex/skills/` as the destination. On Windows, copy each skill folder into the `.claude\skills` or `.codex\skills` folder inside your user directory. Restart the agent session afterwards. Then ask for a task in plain words, for example "break down this video for me" or "review how my last three videos did".
+Codex: same command with `~/.codex/skills/`. On Windows, copy each skill folder into `.claude\skills` or `.codex\skills` inside your user directory, then restart your session.
+
+</details>
 
 ## What to expect
 
